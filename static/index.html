@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stock Screener</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">Stock Screener</div>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#home">Home</a>
+        <a href="#screener">Screener</a>
+        <a href="#results">Results</a>
+        <a href="#analysis">AI Analysis</a>
+        <a href="#compare">Compare</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- A. Home -->
+    <section id="home" class="section">
+      <h1>Stock Screener</h1>
+      <p class="subtitle">
+        Screen stocks using real-time Yahoo Finance data and generate factual AI explanations powered by LangGraph and Ollama.
+      </p>
+      <form id="quick-search-form" class="search-bar">
+        <label for="quick-search-input" class="sr-only">Stock ticker symbol</label>
+        <input
+          id="quick-search-input"
+          type="text"
+          placeholder="Search stock ticker (e.g. AAPL, MSFT, NVDA)"
+          required
+        />
+        <button type="submit" class="btn-primary">Search Stock</button>
+      </form>
+      <div id="quick-search-result" class="status-box hidden"></div>
+    </section>
+
+    <!-- B. Stock Screener -->
+    <section id="screener" class="section">
+      <h2>Stock Screener</h2>
+      <form id="screener-form" class="filter-grid">
+        <div class="field">
+          <label for="screen-type">Yahoo Finance Preset</label>
+          <select id="screen-type" name="screen_type">
+            <option value="undervalued_growth_stocks">Undervalued Growth Stocks</option>
+            <option value="growth_technology_stocks">Growth Technology Stocks</option>
+            <option value="undervalued_large_caps">Undervalued Large Caps</option>
+            <option value="day_gainers">Day Gainers</option>
+            <option value="day_losers">Day Losers</option>
+            <option value="most_actives">Most Actives</option>
+            <option value="aggressive_small_caps">Aggressive Small Caps</option>
+            <option value="small_cap_gainers">Small Cap Gainers</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="min-pe">Min P/E Ratio</label>
+          <input id="min-pe" name="min_pe" type="number" step="0.1" placeholder="e.g. 5" />
+        </div>
+
+        <div class="field">
+          <label for="max-pe">Max P/E Ratio</label>
+          <input id="max-pe" name="max_pe" type="number" step="0.1" placeholder="e.g. 30" />
+        </div>
+
+        <div class="field">
+          <label for="min-market-cap">Min Market Cap ($B)</label>
+          <input id="min-market-cap" name="min_market_cap" type="number" step="0.1" placeholder="e.g. 10" />
+        </div>
+
+        <div class="field">
+          <label for="min-revenue-growth">Min Revenue Growth (%)</label>
+          <input id="min-revenue-growth" name="min_revenue_growth" type="number" step="0.1" placeholder="e.g. 10" />
+        </div>
+
+        <div class="field">
+          <label for="min-profit-margin">Min Profit Margin (%)</label>
+          <input id="min-profit-margin" name="min_profit_margin" type="number" step="0.1" placeholder="e.g. 5" />
+        </div>
+
+        <div class="field actions">
+          <button type="submit" id="run-screener-btn" class="btn-primary">Run Screener</button>
+        </div>
+      </form>
+      <div id="screener-status" class="status-text"></div>
+    </section>
+
+    <!-- C. Screening Results -->
+    <section id="results" class="section">
+      <h2>Screening Results</h2>
+      <div class="table-wrapper">
+        <table id="results-table">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Ticker</th>
+              <th>Price</th>
+              <th>P/E Ratio</th>
+              <th>Market Cap</th>
+              <th>Revenue Growth</th>
+              <th>Profit Margin</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="results-body">
+            <tr>
+              <td colspan="8" class="empty-cell">Run the screener above to view matching stocks.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- D. AI Stock Analysis -->
+    <section id="analysis" class="section">
+      <h2>AI Stock Analysis</h2>
+      <p class="section-note">
+        Select "Analyze" on any stock in the results table, or ask the LangGraph + Ollama assistant directly.
+      </p>
+      <form id="chat-form" class="search-bar">
+        <label for="chat-input" class="sr-only">Ask LangGraph assistant</label>
+        <input
+          id="chat-input"
+          type="text"
+          placeholder="Ask a screening question (e.g. Find undervalued tech stocks)"
+          required
+        />
+        <button type="submit" class="btn-primary">Ask AI</button>
+      </form>
+      <div id="analysis-output" class="analysis-box">
+        No analysis generated yet.
+      </div>
+    </section>
+
+    <!-- E. Stock Comparison -->
+    <section id="compare" class="section">
+      <h2>Stock Comparison</h2>
+      <form id="compare-form" class="compare-bar">
+        <input id="compare-symbol-1" type="text" placeholder="First ticker (e.g. AAPL)" required />
+        <input id="compare-symbol-2" type="text" placeholder="Second ticker (e.g. MSFT)" required />
+        <button type="submit" class="btn-primary">Compare Stocks</button>
+      </form>
+      <div id="compare-status" class="status-text"></div>
+      <div class="table-wrapper">
+        <table id="compare-table" class="hidden">
+          <thead>
+            <tr>
+              <th>Metric</th>
+              <th id="compare-head-1">Stock 1</th>
+              <th id="compare-head-2">Stock 2</th>
+            </tr>
+          </thead>
+          <tbody id="compare-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
